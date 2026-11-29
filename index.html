@@ -661,6 +661,7 @@ function pageId() {
 }
 async function resolveKey() {
   const now = Date.now(), id = pageId();
+    if (r.status === 503) { location.replace('/baotri.html'); throw new Error('http'); }
   if (!id) throw new Error('data');
   try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s && s.key && s.id === id && s.exp > now) return s; } catch (e) {}
   const r = await fetch(CONFIG.keyEndpoint + '?id=' + encodeURIComponent(id), { cache: 'no-store' });
@@ -1021,7 +1022,13 @@ async function doCopy() {
 }
 $('#copyBtn').addEventListener('click', doCopy);
 $('#keyBox').addEventListener('click', doCopy);
-
+/* ---- bảo trì: worker báo maintenance=true thì chuyển sang baotri.html ---- */
+function checkMaint() {
+  fetch('/api/status', { cache: 'no-store' }).then(r => r.json())
+    .then(d => { if (d && d.maintenance === true) location.replace('/baotri.html'); }).catch(() => {});
+}
+setInterval(checkMaint, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkMaint(); });
 /* ---- khởi động ---- */
 try {
   if (ANIM) root.classList.add('js-anim');

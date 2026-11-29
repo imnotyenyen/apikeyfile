@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07061a">
+<title>Đang bảo trì · YOUNJKey</title>
+<link rel="icon" href="https://raw.githubusercontent.com/imnotyenyen/ArchiveData/main/images/logoapp/img_younj.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap">
+<style>
+:root{--a:#4a6cf7;--b:#b983ff;--p:#ff6b9d;--ok:#22c55e;--tx:#eef0f7;--mu:#98a2c8;--line:rgba(160,170,255,.18);
+--g:linear-gradient(135deg,var(--a),var(--b));--f:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;scrollbar-width:none}
+::-webkit-scrollbar{display:none}
+html,body{margin:0;min-height:100%;background:#07061a}
+body{font:600 15px/1.5 var(--f);color:var(--tx);-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-user-select:none;user-select:none}
+button{font-family:inherit;color:inherit}
+[hidden]{display:none!important}
+#sky{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(130% 90% at 50% 115%,#2a1f72,#130e3a 40%,#07061a 72%)}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.au{position:absolute;left:-20%;width:140%;height:40vh;border-radius:50%;filter:blur(55px);mix-blend-mode:screen;will-change:transform}
+.au.a1{top:-6vh;opacity:.42;background:linear-gradient(90deg,transparent,#4a6cf7 24%,#7c4dff 50%,#00d4ff 76%,transparent);animation:au1 15s ease-in-out infinite alternate}
+.au.a2{top:16vh;opacity:.26;background:linear-gradient(90deg,transparent,#b983ff 20%,#ff6b9d 56%,#4a6cf7 82%,transparent);animation:au2 19s ease-in-out infinite alternate}
+@keyframes au1{from{transform:translate3d(-7%,0,0) rotate(-4deg)}to{transform:translate3d(7%,6vh,0) rotate(3deg) scaleY(1.15)}}
+@keyframes au2{from{transform:translate3d(6%,2vh,0) rotate(3deg)}to{transform:translate3d(-6%,-3vh,0) rotate(-3deg) scaleY(.85)}}
+main{position:relative;z-index:1;width:100%;max-width:460px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;align-items:center;gap:16px;
+padding:max(22px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+.glass{position:relative;width:100%;border-radius:26px;border:1px solid var(--line);
+background:linear-gradient(135deg,rgba(28,31,68,.66),rgba(40,44,92,.4));-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+box-shadow:0 22px 50px -24px rgba(0,0,0,.8),inset 0 1.5px 0 rgba(255,255,255,.14)}
+
+/* thương hiệu */
+.brand{display:flex;align-items:center;gap:10px;align-self:flex-start}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--g);display:grid;place-items:center;transform:rotate(45deg) scale(.82);box-shadow:0 0 18px rgba(130,90,255,.55)}
+.logo::after{content:"";width:11px;height:11px;border-radius:3px;background:#fff}
+.bn{font-size:22px;font-weight:800;letter-spacing:-.5px;background:var(--g);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pill{margin-left:4px;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:800;color:#ffd0e0;background:rgba(255,107,157,.14);border:1px solid rgba(255,107,157,.45);display:inline-flex;align-items:center;gap:6px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--p);animation:ping 1.6s ease-out infinite}
+@keyframes ping{from{box-shadow:0 0 0 0 rgba(255,107,157,.7)}to{box-shadow:0 0 0 8px rgba(255,107,157,0)}}
+
+/* chìa khoá đang được đúc: điểm nhấn duy nhất của trang */
+.forge{position:relative;width:min(68vw,260px);aspect-ratio:1.28;margin:2px 0 0;display:grid;place-items:center}
+.forge::before{content:"";position:absolute;inset:6% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(130,110,255,.5),transparent 72%);filter:blur(14px);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.75}}
+.forge svg{position:relative;width:100%;height:100%;overflow:visible}
+.key{transform-box:view-box;transform-origin:50% 50%;animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(-16deg) translateY(-4px)}50%{transform:rotate(-12deg) translateY(6px)}}
+.tooth{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:cut 6s cubic-bezier(.3,1.4,.5,1) infinite}
+.tooth:nth-child(2){animation-delay:.25s}.tooth:nth-child(3){animation-delay:.5s}.tooth:nth-child(4){animation-delay:.75s}
+@keyframes cut{0%,6%{transform:scaleY(0)}22%,86%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.orbit{transform-box:view-box;transform-origin:50% 50%;animation:spin 18s linear infinite}
+.orbit.r{animation-duration:26s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{margin:2px 0 0;font-size:clamp(34px,10.5vw,46px);line-height:1.05;font-weight:800;letter-spacing:-1.2px;text-align:center}
+.sub{margin:0;text-align:center;color:var(--mu);font-size:15.5px;max-width:34ch}
+
+/* trạng thái */
+.stat{padding:16px 18px}
+.st-top{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700}
+.st-top i{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none;animation:ping2 1.8s ease-out infinite}
+@keyframes ping2{from{box-shadow:0 0 0 0 rgba(34,197,94,.6)}to{box-shadow:0 0 0 9px rgba(34,197,94,0)}}
+#msg{transition:opacity .35s,transform .35s}
+#msg.out{opacity:0;transform:translateY(6px)}
+.bar{margin:14px 0 10px;height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar b{display:block;height:100%;width:42%;border-radius:inherit;background:linear-gradient(90deg,transparent,var(--a),var(--b),var(--p),transparent);animation:slide 2.2s ease-in-out infinite}
+@keyframes slide{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+.note{margin:0;font-size:13px;color:var(--mu);font-weight:600}
+
+/* nhận key sớm */
+.fast{padding:20px 18px 18px}
+.fast h2{margin:0 0 4px;font-size:21px;font-weight:800;letter-spacing:-.3px}
+.fast p{margin:0 0 16px;color:var(--mu);font-size:14.5px}
+.cta{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 22px;border-radius:18px;border:1px solid rgba(255,255,255,.3);cursor:pointer;
+font:800 17px/1 var(--f);color:#fff;background:var(--g);box-shadow:0 14px 30px -14px rgba(74,108,247,.8),inset 0 1px 0 rgba(255,255,255,.4);animation:pulse 2.4s ease-out infinite;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.cta::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;width:60px;left:-90px;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);animation:sweep 3.4s ease-in-out infinite}
+@keyframes sweep{0%,55%{left:-90px}100%{left:120%}}
+@keyframes pulse{0%{box-shadow:0 14px 30px -14px rgba(74,108,247,.8),0 0 0 0 rgba(185,131,255,.55)}70%,100%{box-shadow:0 14px 30px -14px rgba(74,108,247,.8),0 0 0 14px rgba(185,131,255,0)}}
+.cta:active{transform:scale(.97)}
+.cta svg,.ct svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.or{margin:14px 0 10px;text-align:center;font-size:13px;color:var(--mu)}
+.cts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ct{display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;text-decoration:none;color:inherit;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:transform .2s,border-color .2s}
+.ct:hover{border-color:rgba(185,131,255,.6);transform:translateY(-2px)}
+.ct:active{transform:scale(.97)}
+.ci{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;font-weight:800;font-size:13px;color:#fff;box-shadow:0 8px 16px -6px rgba(0,0,0,.5)}
+.ci.z{background:linear-gradient(135deg,#0a7cff,#0057d9)}.ci.t{background:linear-gradient(135deg,#37b6f2,#1f93d4)}
+.ci svg{width:21px;height:21px}
+.cx{min-width:0;display:flex;flex-direction:column}
+.cx small{font-size:12px;color:var(--mu);font-weight:700}
+.cx b{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot{margin-top:auto;padding-top:6px;color:var(--mu);font-size:13px}
+
+/* khung chuyển khoản */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.scrim{position:absolute;inset:0;background:rgba(3,3,14,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fade .3s both}
+@keyframes fade{from{opacity:0}}
+.panel{position:relative;max-width:460px;max-height:94dvh;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 18px max(22px,env(safe-area-inset-bottom));background:linear-gradient(160deg,rgba(30,33,74,.97),rgba(16,15,42,.98));animation:up .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes up{from{transform:translateY(100%)}}
+.x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:20px;line-height:1;cursor:pointer}
+.panel h3{margin:0 0 2px;font-size:21px;font-weight:800;padding-right:40px}
+.panel .sm{margin:0 0 14px;color:var(--mu);font-size:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{padding:12px 14px;border-radius:18px;text-align:left;cursor:pointer;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);transition:border-color .25s,background .25s,transform .2s}
+.opt:active{transform:scale(.97)}
+.opt span{display:block;font-size:13px;color:var(--mu);font-weight:700}
+.opt b{font-size:21px;font-weight:800}
+.opt.on{border-color:var(--b);background:rgba(185,131,255,.14);box-shadow:0 0 0 3px rgba(185,131,255,.15)}
+.qr{position:relative;width:min(72vw,250px);aspect-ratio:1;margin:16px auto 14px;padding:10px;border-radius:22px;background:#fff;box-shadow:0 18px 40px -16px rgba(120,100,255,.7);display:grid;place-items:center}
+.qr img{width:100%;height:100%;object-fit:contain;display:block;border-radius:12px;opacity:0;transition:opacity .35s}
+.qr img.ok{opacity:1}
+.qr .ld{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;font-size:13px;color:#59627f}
+.rows{border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;padding:11px 14px;font-size:14px}
+.row+.row{border-top:1px solid rgba(255,255,255,.08)}
+.row span{color:var(--mu);flex:none}
+.row b{margin-left:auto;font-weight:800;text-align:right}
+.cp{margin-left:4px;padding:5px 12px;border-radius:99px;border:1px solid var(--badge,rgba(185,131,255,.5));background:rgba(185,131,255,.14);font-size:12.5px;font-weight:800;cursor:pointer}
+.how{margin:14px 0 12px;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:14px}
+.how li{display:flex;gap:10px;align-items:flex-start}
+.how em{font-style:normal;width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--g);font-size:12.5px;font-weight:800}
+.hint{margin:10px 0 0;text-align:center;font-size:12.5px;color:var(--mu)}
+#toast{position:fixed;left:50%;bottom:max(26px,env(safe-area-inset-bottom));z-index:80;transform:translate(-50%,30px);opacity:0;pointer-events:none;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:700;background:rgba(30,33,74,.95);border:1px solid var(--line);transition:.35s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* chặn công cụ nhà phát triển */
+#lock{position:fixed;inset:0;z-index:999;display:grid;place-items:center;text-align:center;padding:28px;background:#07061a}
+#lock b{display:block;font-size:22px;font-weight:800;margin-bottom:6px}
+#lock span{color:var(--mu)}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important}.tooth{transform:scaleY(1)}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"><i class="au a1"></i><i class="au a2"></i><canvas id="cv"></canvas></div>
+
+<main>
+  <header class="brand"><div class="logo" aria-hidden="true"></div><span class="bn">YOUNJKey</span><span class="pill"><i></i>Bảo trì</span></header>
+
+  <div class="forge" aria-hidden="true">
+    <svg viewBox="0 0 220 170">
+      <defs>
+        <linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb0ff"/><stop offset=".55" stop-color="#d3a8ff"/><stop offset="1" stop-color="#ff9ec4"/></linearGradient>
+      </defs>
+      <g class="orbit"><ellipse cx="110" cy="85" rx="104" ry="70" fill="none" stroke="rgba(185,131,255,.35)" stroke-width="1.2" stroke-dasharray="3 9" stroke-linecap="round"/><circle cx="110" cy="15" r="4.5" fill="#ff6b9d"/></g>
+      <g class="orbit r"><ellipse cx="110" cy="85" rx="84" ry="54" fill="none" stroke="rgba(120,150,255,.3)" stroke-width="1.2" stroke-dasharray="2 8" stroke-linecap="round"/><circle cx="26" cy="85" r="3.5" fill="#8fa2ff"/></g>
+      <g class="key">
+        <g transform="translate(14 38)">
+          <path fill="url(#kg)" fill-rule="evenodd" d="M40 4a36 36 0 1 0 0 72a36 36 0 0 0 0-72zm0 22a14 14 0 1 1 0 28a14 14 0 0 1 0-28z"/>
+          <rect x="70" y="34" width="124" height="12" rx="6" fill="url(#kg)"/>
+          <g fill="url(#kg)">
+            <rect class="tooth" x="132" y="44" width="11" height="16" rx="2.5"/>
+            <rect class="tooth" x="148" y="44" width="11" height="26" rx="2.5"/>
+            <rect class="tooth" x="164" y="44" width="11" height="12" rx="2.5"/>
+            <rect class="tooth" x="180" y="44" width="11" height="21" rx="2.5"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <h1>Đang bảo trì</h1>
+  <p class="sub">Mình đang nâng cấp hệ thống để lấy key nhanh và ổn định hơn. Trang sẽ tự mở lại khi xong.</p>
+
+  <section class="glass stat" aria-live="polite">
+    <div class="st-top"><i></i><span id="msg">Đang nâng cấp hệ thống…</span></div>
+    <div class="bar"><b></b></div>
+    <p class="note">Bạn có thể để trang này mở, nó tự chuyển khi bảo trì xong.</p>
+  </section>
+
+  <section class="glass fast">
+    <h2>Cần key ngay bây giờ?</h2>
+    <p>Chuyển khoản nhanh để nhận key sớm nhất, không cần chờ bảo trì xong.</p>
+    <button class="cta" id="openPay" type="button">
+      <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>
+      <span>Chuyển khoản nhanh</span>
+    </button>
+    <div class="or">hoặc nhắn trực tiếp để được hỗ trợ</div>
+    <div class="cts">
+      <a class="ct" id="zl" target="_blank" rel="noopener"><span class="ci z">Zalo</span><span class="cx"><small>Zalo</small><b id="zlt"></b></span></a>
+      <a class="ct" id="tg" target="_blank" rel="noopener"><span class="ci t"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><span class="cx"><small>Telegram</small><b id="tgt"></b></span></a>
+    </div>
+  </section>
+  <div class="foot">© 2026 YOUNJ</div>
+</main>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel glass" role="dialog" aria-modal="true" aria-label="Chuyển khoản nhanh">
+    <button class="x" type="button" data-close aria-label="Đóng">×</button>
+    <h3>Chuyển khoản nhanh</h3>
+    <p class="sm">Chọn loại key, quét mã QR bằng app ngân hàng.</p>
+    <div class="opts" id="opts"></div>
+    <div class="qr"><img id="qr" alt="Mã QR chuyển khoản"><div class="ld" id="ld">Đang tải mã QR…</div></div>
+    <div class="rows">
+      <div class="row"><span>Ngân hàng</span><b>MB Bank</b></div>
+      <div class="row"><span>Chủ tài khoản</span><b>KHONG MANH YEN</b></div>
+      <div class="row"><span>Số tiền</span><b id="amt"></b></div>
+      <div class="row"><span>Nội dung</span><b id="des"></b><button class="cp" id="cp" type="button">Chép</button></div>
+    </div>
+    <ol class="how">
+      <li><em>1</em><span>Quét QR và chuyển đúng số tiền, giữ nguyên nội dung.</span></li>
+      <li><em>2</em><span>Chụp bill rồi gửi qua Zalo hoặc Telegram.</span></li>
+      <li><em>3</em><span>Nhận key ngay sau khi được xác nhận.</span></li>
+    </ol>
+    <div class="cts">
+      <a class="ct" id="zl2" target="_blank" rel="noopener"><span class="ci z">Zalo</span><span class="cx"><small>Gửi bill qua</small><b>Zalo</b></span></a>
+      <a class="ct" id="tg2" target="_blank" rel="noopener"><span class="ci t"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><span class="cx"><small>Gửi bill qua</small><b>Telegram</b></span></a>
+    </div>
+    <p class="hint">Giữ vào ảnh QR để lưu, rồi chọn ảnh trong app ngân hàng.</p>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+<div id="lock" hidden><div><b>Phát hiện công cụ nhà phát triển</b><span>Hãy đóng công cụ này để tiếp tục.</span></div></div>
+
+<script>
+const C = {
+  zalo: { t: '0981.309.921', u: 'https://zalo.me/0981309921' },
+  tg:   { t: '@younj_icloud', u: 'https://t.me/younj_icloud' },
+  des:  'young',
+  pay: [
+    { name: 'Key Tĩnh', amount: 5000, qr: 'https://vietqr.app/img?acc=VQRQANJOG6014&bank=MBBank&amount=5000&des=young&holder=KHONG+MANH+YEN&store=Jang+Won+Young&template=qronly&showinfo=false' },
+    { name: 'Key Động', amount: 8000, qr: 'https://vietqr.app/img?acc=VQRQANJOG6014&bank=MBBank&amount=8000&des=young&holder=KHONG+MANH+YEN&store=Jang+Won+Young&template=qronly&showinfo=false' }
+  ]
+};
+const $ = s => document.querySelector(s);
+const money = n => n.toLocaleString('vi-VN') + 'đ';
+let bypass = false;
+
+/* liên hệ */
+[['#zl', '#zlt', C.zalo], ['#tg', '#tgt', C.tg]].forEach(([a, t, d]) => { $(a).href = d.u; $(t).textContent = d.t; });
+$('#zl2').href = C.zalo.u; $('#tg2').href = C.tg.u; $('#des').textContent = C.des;
+
+/* bầu trời sao */
+(function () {
+  const cv = $('#cv'), c = cv.getContext('2d'); let W, H, S = [];
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0);
+    S = Array.from({ length: Math.max(80, Math.min(220, W * H / 4200 | 0)) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .4 + Math.random() * 1.2, s: .6 + Math.random() * 2, p: Math.random() * 6.3 }));
+  }
+  function draw(t) {
+    c.clearRect(0, 0, W, H);
+    for (const s of S) { c.fillStyle = 'rgba(220,225,255,' + (.25 + .55 * Math.abs(Math.sin(t * .001 * s.s + s.p))) + ')'; c.beginPath(); c.arc(s.x, s.y, s.r, 0, 6.2832); c.fill(); }
+    requestAnimationFrame(draw);
+  }
+  size(); addEventListener('resize', size); requestAnimationFrame(draw);
+})();
+
+/* dòng trạng thái luân phiên */
+(function () {
+  const L = ['Đang nâng cấp hệ thống…', 'Đang đồng bộ kho key…', 'Đang tối ưu máy chủ…', 'Sắp xong, bạn giữ trang này nhé'], m = $('#msg'); let i = 0;
+  setInterval(() => { m.classList.add('out'); setTimeout(() => { m.textContent = L[i = (i + 1) % L.length]; m.classList.remove('out'); }, 350); }, 3200);
+})();
+
+/* toast */
+let tt; function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
+
+/* khung chuyển khoản */
+const sheet = $('#sheet'), qr = $('#qr'), ld = $('#ld'); let cur = 0;
+function pick(i) {
+  cur = i; const p = C.pay[i];
+  document.querySelectorAll('.opt').forEach((b, j) => b.classList.toggle('on', j === i));
+  $('#amt').textContent = money(p.amount);
+  qr.classList.remove('ok'); ld.hidden = false; ld.textContent = 'Đang tải mã QR…'; qr.src = p.qr;
+}
+qr.onload = () => { qr.classList.add('ok'); ld.hidden = true; };
+qr.onerror = () => { ld.hidden = false; ld.textContent = 'Không tải được mã QR. Hãy nhắn Zalo hoặc Telegram để được gửi mã.'; };
+$('#opts').innerHTML = C.pay.map((p, i) => '<button type="button" class="opt" data-i="' + i + '"><span>' + p.name + '</span><b>' + money(p.amount) + '</b></button>').join('');
+$('#opts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) pick(+b.dataset.i); });
+$('#openPay').addEventListener('click', () => { sheet.hidden = false; pick(cur); });
+sheet.addEventListener('click', e => { if (e.target.closest('[data-close]')) sheet.hidden = true; });
+$('#cp').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(C.des); toast('Đã chép nội dung: ' + C.des); }
+  catch (e) { toast('Hãy nhập nội dung: ' + C.des); }
+});
+
+/* tự quay lại khi hết bảo trì */
+function poll() {
+  fetch('/api/status', { cache: 'no-store' }).then(r => r.json()).then(d => {
+    if (d && d.maintenance === false) { bypass = true; location.replace('/'); }
+  }).catch(() => {});
+}
+setInterval(poll, 10000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+
+/* khoá trang: không quay lại, không đóng nhầm, chặn phím tắt và công cụ nhà phát triển */
+(function () {
+  const stop = e => { e.preventDefault(); e.stopPropagation(); return false; };
+  addEventListener('keydown', e => {
+    const c = e.ctrlKey || e.metaKey, k = e.code;
+    if (k === 'F12' || (c && e.shiftKey && 'KeyI KeyJ KeyC KeyK'.includes(k)) || (c && 'KeyU KeyS'.includes(k)) || (e.metaKey && e.altKey && 'KeyI KeyJ KeyC KeyU'.includes(k))) stop(e);
+  }, true);
+  if (matchMedia('(pointer:fine)').matches) addEventListener('contextmenu', stop, true);
+  history.pushState(null, '', location.href);
+  addEventListener('popstate', () => history.pushState(null, '', location.href));
+  addEventListener('beforeunload', e => { if (!bypass) { e.preventDefault(); e.returnValue = ''; } });
+  const lock = $('#lock');
+  setInterval(() => { const t = performance.now(); debugger; lock.hidden = performance.now() - t < 120; }, 700);
+})();
+</script>
+</body>
+</html>

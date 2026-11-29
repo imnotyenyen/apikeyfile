@@ -1,5 +1,6 @@
 import html from "./index.html";
-
+import baotri from "./baotri.html";
+import config from "./config.json";
 /* ============================================================
    5 KEY CỐ ĐỊNH — muốn đổi key chỉ cần sửa danh sách này.
    id trên link = 2 ký tự đầu (viết hoa) sau "younj-file-".
@@ -52,7 +53,21 @@ export default {
   async fetch(request) {
     const url = new URL(request.url);
     const { pathname } = url;
-
+    // Chế độ bảo trì: đặt "maintenance": true trong config.json
+    const maintenance = config.maintenance === true;
+    if (pathname === "/api/status") return json({ maintenance });
+    if (maintenance) {
+      if (pathname === "/api/key") return json({ ok: false, maintenance: true }, 503);
+      if (pathname === "/baotri.html") {
+        return new Response(baotri, {
+          headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex", ...NO_STORE },
+        });
+      }
+      return new Response(null, { status: 302, headers: { location: "/baotri.html", ...NO_STORE } });
+    }
+    if (pathname === "/baotri.html") {
+      return new Response(null, { status: 302, headers: { location: "/", ...NO_STORE } });
+    }
     // Trang gọi để lấy key theo id trên link
     if (pathname === "/api/key") {
       const site = request.headers.get("Sec-Fetch-Site");
