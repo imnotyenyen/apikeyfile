@@ -3,6 +3,10 @@ main = "worker.js"
 compatibility_date = "2025-06-01"
 workers_dev = true
 
+# Ảnh Noel: uploads/img/xxx.gif -> https://<domain>/img/xxx.gif
+[assets]
+directory = "./uploads"
+
 # ===== THÊM DOMAIN =====
 # Bỏ dấu # và thêm mỗi domain 1 dòng, commit lên GitHub là tự deploy.
 # Domain phải đang dùng DNS của Cloudflare (cùng tài khoản).
