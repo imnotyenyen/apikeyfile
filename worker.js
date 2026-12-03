@@ -49,11 +49,25 @@ function json(obj, status = 200) {
     headers: { "content-type": "application/json; charset=utf-8", ...NO_STORE },
   });
 }
+// Chặn công cụ tải source / bot: trình duyệt thật luôn gửi Sec-Fetch-*, công cụ tải web thường không
+const BOT_UA = /curl|wget|python|httrack|scrapy|axios|node-fetch|go-http|java\/|okhttp|libwww|aiohttp|headless|phantom|puppeteer|playwright|selenium|postman|insomnia|bot|crawl|spider/i;
+function isBrowser(request, kind) {
+  const h = request.headers, ua = h.get("user-agent") || "";
+  if (!ua || BOT_UA.test(ua)) return false;
+  const dest = h.get("sec-fetch-dest"), site = h.get("sec-fetch-site"), mode = h.get("sec-fetch-mode");
+  if (!dest) return /^Mozilla\//.test(ua) && !!h.get("accept-language"); // trình duyệt cũ không gửi Sec-Fetch
+  if (kind === "page") return dest === "document" && mode === "navigate";
+  if (kind === "api") return site === "same-origin" && dest === "empty";
+  return site === "same-origin" && ["image", "script", "style", "audio", "video", "font"].includes(dest);
+}
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     const { pathname } = url;
+        const kind = pathname.startsWith("/api/") ? "api" : pathname.startsWith("/img/") || pathname.startsWith("/js/") ? "asset" : "page";
+    if (!isBrowser(request, kind)) return new Response("Forbidden", { status: 403, headers: NO_STORE });
+    if (kind === "asset") return env.ASSETS.fetch(request);
 
     // Chế độ bảo trì: đặt "maintenance": true trong config.json
     const maintenance = config.maintenance === true;
