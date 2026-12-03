@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07061a">
+<title>Đang bảo trì · YOUNJKey</title>
+<link rel="icon" href="https://raw.githubusercontent.com/imnotyenyen/ArchiveData/main/images/logoapp/img_younj.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&family=Pacifico&display=swap">
+<script>(function(){var t;try{t=localStorage.getItem('bt-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';document.documentElement.dataset.theme=t;})()</script>
+<style>
+:root{--a:#4a6cf7;--b:#b983ff;--p:#ff6b9d;--ok:#22c55e;--xr:#e63946;
+--tx:#eef0f7;--mu:#98a2c8;--line:rgba(160,170,255,.18);--chip:rgba(255,255,255,.05);--chipb:rgba(255,255,255,.1);--trk:rgba(255,255,255,.08);
+--glass:linear-gradient(135deg,rgba(28,31,68,.66),rgba(40,44,92,.4));--panel:linear-gradient(160deg,rgba(30,33,74,.97),rgba(16,15,42,.98));
+--sky:radial-gradient(130% 90% at 50% 115%,#2a1f72,#130e3a 40%,#07061a 72%);--bgc:#07061a;--hi:rgba(255,255,255,.14);--sh:rgba(0,0,0,.8);--pillc:#ffd0e0;--toast:rgba(30,33,74,.96);
+--g:linear-gradient(135deg,var(--a),var(--b));--f:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+[data-theme=light]{--tx:#1b2147;--mu:#56628f;--line:rgba(70,95,190,.22);--chip:rgba(255,255,255,.72);--chipb:rgba(70,95,190,.15);--trk:rgba(70,95,190,.13);
+--glass:linear-gradient(135deg,rgba(255,255,255,.84),rgba(236,244,255,.62));--panel:linear-gradient(160deg,#fff,#eaf2ff);
+--sky:linear-gradient(180deg,#8fbffa 0%,#c4def9 34%,#e9f3ff 66%,#fff2f5 100%);--bgc:#c4def9;--hi:rgba(255,255,255,.95);--sh:rgba(60,90,170,.5);--pillc:#c01f4c;--toast:rgba(255,255,255,.97)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;scrollbar-width:none}
+::-webkit-scrollbar{display:none}
+html,body{margin:0;min-height:100%;background:var(--bgc)}
+body{font:600 15px/1.5 var(--f);color:var(--tx);-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-user-select:none;user-select:none}
+button{font-family:inherit;color:inherit}
+[hidden]{display:none!important}
+
+/* nền: trời đêm / trời tuyết ban ngày */
+#sky{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--sky)}
+#sky::before{content:"";position:absolute;left:-10vw;top:-24vh;width:120vw;height:62vh;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),transparent);opacity:0}
+[data-theme=light] #sky::before{opacity:.8}
+#sky::after{content:"";position:absolute;left:-15%;right:-15%;bottom:-78px;height:140px;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,.6) 70%,transparent);filter:blur(3px);opacity:.3}
+[data-theme=light] #sky::after{opacity:.95}
+.cv{position:absolute;inset:0;width:100%;height:100%}
+#fg{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.au{position:absolute;left:-20%;width:140%;height:40vh;border-radius:50%;filter:blur(55px);mix-blend-mode:screen;will-change:transform}
+.au.a1{top:-6vh;opacity:.4;background:linear-gradient(90deg,transparent,#4a6cf7 24%,#7c4dff 50%,#00d4ff 76%,transparent);animation:au1 15s ease-in-out infinite alternate}
+.au.a2{top:16vh;opacity:.24;background:linear-gradient(90deg,transparent,#b983ff 20%,#ff6b9d 56%,#4a6cf7 82%,transparent);animation:au2 19s ease-in-out infinite alternate}
+[data-theme=light] .au{display:none}
+@keyframes au1{from{transform:translate3d(-7%,0,0) rotate(-4deg)}to{transform:translate3d(7%,6vh,0) rotate(3deg) scaleY(1.15)}}
+@keyframes au2{from{transform:translate3d(6%,2vh,0) rotate(3deg)}to{transform:translate3d(-6%,-3vh,0) rotate(-3deg) scaleY(.85)}}
+
+.mc{display:block;font:400 clamp(32px,10vw,44px)/1.25 'Pacifico','Brush Script MT',cursive;letter-spacing:0;background:linear-gradient(180deg,#fff2bf,#f7c85a 55%,#d9962b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 8px rgba(247,200,90,.35))}
+[data-theme=light] .mc{background:linear-gradient(180deg,#f2b52e,#dc8c12 55%,#b96a06);-webkit-background-clip:text;background-clip:text}
+/* đồ trang trí Noel */
+.garland{position:absolute;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);width:min(100vw,560px);aspect-ratio:500/112;overflow:hidden;z-index:2;pointer-events:none}
+.garland img{display:block;width:100%;margin-top:-35.8%}
+.cn{position:fixed;bottom:-6px;width:clamp(96px,30vw,150px);height:auto;z-index:1;pointer-events:none;opacity:.95}
+.cn.l{left:-8px;transform:scaleY(-1)}
+.cn.r{right:-8px;transform:rotate(180deg)}
+.fxw{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.fly{position:absolute;left:100%;pointer-events:none;will-change:transform}
+.fly img{display:block;width:100%;height:auto;animation:bob2 2.4s ease-in-out infinite alternate;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.f1{top:12vh;width:clamp(150px,44vw,250px);animation:fl1 34s linear 1.5s infinite}
+.f2{top:45vh;width:clamp(96px,30vw,150px);animation:fl2 27s linear 12s infinite}
+@keyframes fl1{0%{transform:translateX(0)}46%,100%{transform:translateX(calc(-100vw - 100%))}}
+@keyframes fl2{0%{transform:translateX(0) scaleX(-1)}50%,100%{transform:translateX(calc(-100vw - 100%)) scaleX(-1)}}
+@keyframes bob2{to{transform:translateY(10px)}}
+
+main{position:relative;z-index:2;width:100%;max-width:460px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;align-items:center;gap:16px;
+padding:calc(env(safe-area-inset-top) + min(100vw,560px)*.224 + 4px) 16px max(30px,env(safe-area-inset-bottom))}
+.glass{position:relative;width:100%;border-radius:26px;border:1px solid var(--line);background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+box-shadow:0 22px 50px -26px var(--sh),inset 0 1.5px 0 var(--hi)}
+
+/* thương hiệu + đổi sáng/tối */
+.brand{width:100%;display:flex;align-items:center;gap:10px}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--g);display:grid;place-items:center;transform:rotate(45deg) scale(.82);box-shadow:0 0 18px rgba(130,90,255,.5)}
+.logo::after{content:"";width:11px;height:11px;border-radius:3px;background:#fff}
+.bn{font-size:22px;font-weight:800;letter-spacing:-.5px;background:var(--g);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pill{padding:3px 11px;border-radius:999px;font-size:12px;font-weight:800;color:var(--pillc);background:rgba(230,57,70,.14);border:1px solid rgba(230,57,70,.5);display:inline-flex;align-items:center;gap:6px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--xr);animation:ping 1.6s ease-out infinite}
+@keyframes ping{from{box-shadow:0 0 0 0 rgba(230,57,70,.7)}to{box-shadow:0 0 0 8px rgba(230,57,70,0)}}
+.tgl{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--chip);cursor:pointer;display:grid;place-items:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .25s}
+.tgl:active{transform:scale(.9) rotate(20deg)}
+.tgl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.tgl .sun{display:none}[data-theme=light] .tgl .sun{display:block}[data-theme=light] .tgl .moon{display:none}
+
+/* chìa khoá đội mũ Noel đang được đúc */
+.forge{position:relative;width:min(66vw,250px);aspect-ratio:1.28;margin:0;display:grid;place-items:center}
+.forge::before{content:"";position:absolute;inset:6% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(130,110,255,.5),transparent 72%);filter:blur(14px);animation:breathe 4s ease-in-out infinite}
+[data-theme=light] .forge::before{background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(150,170,255,.25) 60%,transparent 74%)}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.75}}
+.forge svg{position:relative;width:100%;height:100%;overflow:visible}
+.key{transform-box:view-box;transform-origin:50% 50%;animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(-16deg) translateY(-4px)}50%{transform:rotate(-12deg) translateY(6px)}}
+.tooth{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:cut 6s cubic-bezier(.3,1.4,.5,1) infinite}
+.tooth:nth-child(2){animation-delay:.25s}.tooth:nth-child(3){animation-delay:.5s}.tooth:nth-child(4){animation-delay:.75s}
+@keyframes cut{0%,6%{transform:scaleY(0)}22%,86%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.orbit{transform-box:view-box;transform-origin:50% 50%;animation:spin 18s linear infinite}
+.orbit.r{animation-duration:26s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{margin:0;font-size:clamp(34px,10.5vw,46px);line-height:1.05;font-weight:800;letter-spacing:-1.2px;text-align:center}
+.sub{margin:0;text-align:center;color:var(--mu);font-size:15.5px;max-width:34ch}
+
+/* trạng thái + ông già Noel nhảy */
+.stat{padding:16px 18px;margin-top:44px}
+.dance{position:absolute;right:16px;bottom:calc(100% - 7px);width:72px;height:auto;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+.st-top{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700}
+.st-top i{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none;animation:ping2 1.8s ease-out infinite}
+@keyframes ping2{from{box-shadow:0 0 0 0 rgba(34,197,94,.6)}to{box-shadow:0 0 0 9px rgba(34,197,94,0)}}
+#msg{transition:opacity .35s,transform .35s}
+#msg.out{opacity:0;transform:translateY(6px)}
+.bar{margin:14px 0 10px;height:8px;border-radius:99px;background:var(--trk);overflow:hidden}
+.bar b{display:block;height:100%;width:42%;border-radius:inherit;background:linear-gradient(90deg,transparent,#ff4d5e,#ffd36b,#2fd37c,transparent);animation:slide 2.2s ease-in-out infinite}
+@keyframes slide{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+.note{margin:0;font-size:13px;color:var(--mu);font-weight:600}
+
+/* nhận key sớm */
+.fast{padding:20px 18px 18px}
+.fast h2{margin:0 0 4px;font-size:21px;font-weight:800;letter-spacing:-.3px}
+.fast p{margin:0 0 16px;color:var(--mu);font-size:14.5px}
+.cta{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 22px;border-radius:18px;border:1px solid rgba(255,255,255,.35);cursor:pointer;
+font:800 17px/1 var(--f);color:#fff;background:linear-gradient(135deg,#d62839,#f0505c 55%,#ff8a5c);box-shadow:0 14px 30px -14px rgba(214,40,57,.85),inset 0 1px 0 rgba(255,255,255,.4);animation:pulse 2.4s ease-out infinite;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.cta::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;width:60px;left:-90px;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:sweep 3.4s ease-in-out infinite}
+@keyframes sweep{0%,55%{left:-90px}100%{left:120%}}
+@keyframes pulse{0%{box-shadow:0 14px 30px -14px rgba(214,40,57,.85),0 0 0 0 rgba(240,80,92,.55)}70%,100%{box-shadow:0 14px 30px -14px rgba(214,40,57,.85),0 0 0 14px rgba(240,80,92,0)}}
+.cta:active{transform:scale(.97)}
+.cta svg,.ct svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.or{margin:14px 0 10px;text-align:center;font-size:13px;color:var(--mu)}
+.cts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ct{display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;text-decoration:none;color:inherit;background:var(--chip);border:1px solid var(--chipb);transition:transform .2s,border-color .2s}
+.ct:hover{border-color:rgba(185,131,255,.7);transform:translateY(-2px)}
+.ct:active{transform:scale(.97)}
+.ci{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;font-weight:800;font-size:13px;color:#fff;box-shadow:0 8px 16px -6px rgba(0,0,0,.4)}
+.ci.z{background:linear-gradient(135deg,#0a7cff,#0057d9)}.ci.t{background:linear-gradient(135deg,#37b6f2,#1f93d4)}
+.ci svg{width:21px;height:21px}
+.cx{min-width:0;display:flex;flex-direction:column}
+.cx small{font-size:12px;color:var(--mu);font-weight:700}
+.cx b{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot{margin-top:auto;padding-top:6px;color:var(--mu);font-size:13px;text-align:center}
+
+/* khung chuyển khoản */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.scrim{position:absolute;inset:0;background:rgba(3,3,14,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fade .3s both}
+@keyframes fade{from{opacity:0}}
+.panel{position:relative;width:100%;max-width:460px;max-height:94dvh;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 18px max(22px,env(safe-area-inset-bottom));background:var(--panel);animation:up .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes up{from{transform:translateY(100%)}}
+.x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--chip);font-size:20px;line-height:1;cursor:pointer}
+.panel h3{margin:0 0 2px;font-size:21px;font-weight:800;padding-right:40px}
+.panel .sm{margin:0 0 14px;color:var(--mu);font-size:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{padding:12px 14px;border-radius:18px;text-align:left;cursor:pointer;background:var(--chip);border:1.5px solid var(--chipb);transition:border-color .25s,background .25s,transform .2s}
+.opt:active{transform:scale(.97)}
+.opt span{display:block;font-size:13px;color:var(--mu);font-weight:700}
+.opt b{font-size:21px;font-weight:800}
+.opt.on{border-color:var(--xr);background:rgba(230,57,70,.12);box-shadow:0 0 0 3px rgba(230,57,70,.14)}
+.qr{position:relative;width:min(72vw,250px);aspect-ratio:1;margin:16px auto 14px;padding:10px;border-radius:22px;background:#fff;box-shadow:0 18px 40px -16px rgba(120,100,255,.6);display:grid;place-items:center}
+.qr img{width:100%;height:100%;object-fit:contain;display:block;border-radius:12px;opacity:0;transition:opacity .35s}
+.qr img.ok{opacity:1}
+.qr .ld{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;font-size:13px;color:#59627f}
+.rows{border-radius:18px;background:var(--chip);border:1px solid var(--chipb);overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;padding:11px 14px;font-size:14px}
+.row+.row{border-top:1px solid var(--chipb)}
+.row span{color:var(--mu);flex:none}
+.row b{margin-left:auto;font-weight:800;text-align:right}
+.cp{margin-left:4px;padding:5px 12px;border-radius:99px;border:1px solid rgba(185,131,255,.55);background:rgba(185,131,255,.16);font-size:12.5px;font-weight:800;cursor:pointer}
+.how{margin:14px 0 12px;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:14px}
+.how li{display:flex;gap:10px;align-items:flex-start}
+.how em{font-style:normal;width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--g);color:#fff;font-size:12.5px;font-weight:800}
+.hint{margin:10px 0 0;text-align:center;font-size:12.5px;color:var(--mu)}
+#toast{position:fixed;left:50%;bottom:max(26px,env(safe-area-inset-bottom));z-index:80;transform:translate(-50%,30px);opacity:0;pointer-events:none;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:700;background:var(--toast);border:1px solid var(--line);transition:.35s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* chặn công cụ nhà phát triển */
+#lock{position:fixed;inset:0;z-index:999;display:grid;place-items:center;text-align:center;padding:28px;background:var(--bgc)}
+#lock b{display:block;font-size:22px;font-weight:800;margin-bottom:6px}
+#lock span{color:var(--mu)}
+.cts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ct{min-width:0}
+@media (max-width:420px){.fast .cts{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important}.tooth{transform:scaleY(1)}.fly{display:none}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"><i class="au a1"></i><i class="au a2"></i><canvas class="cv" id="bg"></canvas></div>
+<div class="garland" aria-hidden="true"><img src="/img/Merry_Christmas_Sticker.gif" alt=""></div>
+<img class="cn l" src="/img/xmas-frame.png" alt="" aria-hidden="true">
+<img class="cn r" src="/img/xmas-frame.png" alt="" aria-hidden="true">
+<div class="fxw" aria-hidden="true">
+<div class="fly f1"><img src="/img/santa-sleigh-1.gif" alt=""></div>
+<div class="fly f2"><img src="/img/santa-sleigh-2.gif" alt=""></div>
+</div>
+<canvas id="fg" aria-hidden="true"></canvas>
+
+<main>
+  <header class="brand">
+    <div class="logo" aria-hidden="true"></div><span class="bn">YOUNJKey</span><span class="pill"><i></i>Bảo trì</span>
+    <button class="tgl" id="theme" type="button" aria-label="Đổi giao diện sáng hoặc tối">
+      <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="forge" aria-hidden="true">
+    <svg viewBox="0 0 220 170">
+      <defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".55" stop-color="#f7c85a"/><stop offset="1" stop-color="#e09a2a"/></linearGradient></defs>
+      <g class="orbit"><ellipse cx="110" cy="85" rx="104" ry="70" fill="none" stroke="rgba(185,131,255,.4)" stroke-width="1.2" stroke-dasharray="3 9" stroke-linecap="round"/><circle cx="110" cy="15" r="4.5" fill="#ff6b9d"/></g>
+      <g class="orbit r"><ellipse cx="110" cy="85" rx="84" ry="54" fill="none" stroke="rgba(120,150,255,.38)" stroke-width="1.2" stroke-dasharray="2 8" stroke-linecap="round"/><circle cx="26" cy="85" r="3.5" fill="#8fa2ff"/></g>
+      <g class="key"><g transform="translate(14 38)">
+        <path fill="url(#kg)" fill-rule="evenodd" d="M40 4a36 36 0 1 0 0 72a36 36 0 0 0 0-72zm0 22a14 14 0 1 1 0 28a14 14 0 0 1 0-28z"/>
+        <rect x="70" y="34" width="124" height="12" rx="6" fill="url(#kg)"/>
+        <g fill="url(#kg)">
+          <rect class="tooth" x="132" y="44" width="11" height="16" rx="2.5"/>
+          <rect class="tooth" x="148" y="44" width="11" height="26" rx="2.5"/>
+          <rect class="tooth" x="164" y="44" width="11" height="12" rx="2.5"/>
+          <rect class="tooth" x="180" y="44" width="11" height="21" rx="2.5"/>
+        </g>
+        <g transform="translate(34 6) rotate(-24)">
+          <path d="M-19 -3C-17 -28 6 -42 28 -29C17 -27 11 -14 19 -3Z" fill="#e63946"/>
+          <rect x="-25" y="-8" width="52" height="14" rx="7" fill="#fff"/>
+          <circle cx="29" cy="-30" r="6.5" fill="#fff"/>
+        </g>
+      </g></g>
+    </svg>
+  </div>
+
+  <h1><span class="mc">Merry Christmas</span>Đang bảo trì</h1>
+  <p class="sub">Mình đang trang hoàng và nâng cấp hệ thống cho mùa Giáng sinh. Trang sẽ tự mở lại khi xong. Merry Christmas!</p>
+
+  <section class="glass stat" aria-live="polite">
+    <img class="dance" src="/img/santa-dancing-1.gif" alt="">
+    <div class="st-top"><i></i><span id="msg">Đang nâng cấp hệ thống…</span></div>
+    <div class="bar"><b></b></div>
+    <p class="note">Bạn có thể để trang này mở, nó tự chuyển khi bảo trì xong.</p>
+  </section>
+
+  <section class="glass fast">
+    <h2>Cần key ngay bây giờ?</h2>
+    <p>Chuyển khoản nhanh để nhận key sớm nhất, không cần chờ bảo trì xong.</p>
+    <button class="cta" id="openPay" type="button">
+      <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>
+      <span>Chuyển khoản nhanh</span>
+    </button>
+    <div class="or">hoặc nhắn trực tiếp để được hỗ trợ</div>
+    <div class="cts">
+      <a class="ct" id="zl" target="_blank" rel="noopener"><span class="ci z">Zalo</span><span class="cx"><small>Zalo</small><b id="zlt"></b></span></a>
+      <a class="ct" id="tg" target="_blank" rel="noopener"><span class="ci t"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><span class="cx"><small>Telegram</small><b id="tgt"></b></span></a>
+    </div>
+  </section>
+  <div class="foot">© 2026 YOUNJ</div>
+</main>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel glass" role="dialog" aria-modal="true" aria-label="Chuyển khoản nhanh">
+    <button class="x" type="button" data-close aria-label="Đóng">×</button>
+    <h3>Chuyển khoản nhanh</h3>
+    <p class="sm">Chọn loại key, quét mã QR bằng app ngân hàng.</p>
+    <div class="opts" id="opts"></div>
+    <div class="qr"><img id="qr" alt="Mã QR chuyển khoản"><div class="ld" id="ld">Đang tải mã QR…</div></div>
+    <div class="rows">
+      <div class="row"><span>Ngân hàng</span><b>MB Bank</b></div>
+      <div class="row"><span>Chủ tài khoản</span><b>KHONG MANH YEN</b></div>
+      <div class="row"><span>Số tiền</span><b id="amt"></b></div>
+      <div class="row"><span>Nội dung</span><b id="des"></b><button class="cp" id="cp" type="button">Chép</button></div>
+    </div>
+    <ol class="how">
+      <li><em>1</em><span>Quét QR và chuyển đúng số tiền, giữ nguyên nội dung.</span></li>
+      <li><em>2</em><span>Chụp bill rồi gửi qua Zalo hoặc Telegram.</span></li>
+      <li><em>3</em><span>Nhận key ngay sau khi được xác nhận.</span></li>
+    </ol>
+    <div class="cts">
+      <a class="ct" id="zl2" target="_blank" rel="noopener"><span class="ci z">Zalo</span><span class="cx"><small>Gửi bill qua</small><b>Zalo</b></span></a>
+      <a class="ct" id="tg2" target="_blank" rel="noopener"><span class="ci t"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><span class="cx"><small>Gửi bill qua</small><b>Telegram</b></span></a>
+    </div>
+    <p class="hint">Giữ vào ảnh QR để lưu, rồi chọn ảnh trong app ngân hàng.</p>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+<div id="lock" hidden><div><b>Phát hiện công cụ nhà phát triển</b><span>Hãy đóng công cụ này để tiếp tục.</span></div></div>
+
+<script>
+const C = {
+  zalo: { t: '0981.309.921', u: 'https://zalo.me/0981309921' },
+  tg:   { t: '@younj_icloud', u: 'https://t.me/younj_icloud' },
+  des:  'young',
+  pay: [
+    { name: 'Key Tĩnh', amount: 5000, qr: 'https://vietqr.app/img?acc=VQRQANJOG6014&bank=MBBank&amount=5000&des=young&holder=KHONG+MANH+YEN&store=Jang+Won+Young&template=qronly&showinfo=false' },
+    { name: 'Key Động', amount: 8000, qr: 'https://vietqr.app/img?acc=VQRQANJOG6014&bank=MBBank&amount=8000&des=young&holder=KHONG+MANH+YEN&store=Jang+Won+Young&template=qronly&showinfo=false' }
+  ]
+};
+const $ = s => document.querySelector(s);
+const money = n => n.toLocaleString('vi-VN') + 'đ';
+let bypass = false;
+
+/* liên hệ */
+[['#zl', '#zlt', C.zalo], ['#tg', '#tgt', C.tg]].forEach(([a, t, d]) => { $(a).href = d.u; $(t).textContent = d.t; });
+$('#zl2').href = C.zalo.u; $('#tg2').href = C.tg.u; $('#des').textContent = C.des;
+
+/* sáng / tối */
+$('#theme').addEventListener('click', () => {
+  const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('bt-theme', t); } catch (e) {}
+  document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#c4def9' : '#07061a';
+});
+if (document.documentElement.dataset.theme === 'light') document.querySelector('meta[name=theme-color]').content = '#c4def9';
+
+/* tuyết rơi + sao (ban đêm) */
+(function () {
+  const bg = $('#bg'), fg = $('#fg'), cb = bg.getContext('2d'), cf = fg.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches, rnd = (a, b) => a + Math.random() * (b - a);
+  let W = 0, H = 0, F = [], S = [], last = 0;
+  function build() {
+    const n = Math.max(70, Math.min(170, W * H / 5200 | 0));
+    F = Array.from({ length: n }, (_, i) => {
+      const front = i % 5 === 0, r = front ? rnd(2.6, 4.2) : rnd(.7, 2.6);
+      return { x: rnd(0, W), y: rnd(0, H), r, front, vy: (.25 + r * .28) * (front ? 1.15 : 1), ph: rnd(0, 6.28), sw: rnd(.4, 1.3), amp: rnd(8, 26) * r / 2, rot: rnd(0, 6.28), vr: rnd(-.012, .012), a: front ? .95 : rnd(.5, .95) };
+    });
+    S = Array.from({ length: 60 }, () => ({ x: rnd(0, W), y: rnd(0, H * .7), r: rnd(.4, 1.2), s: rnd(.6, 2), p: rnd(0, 6.3) }));
+  }
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
+    for (const [c, x] of [[bg, cb], [fg, cf]]) { c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); }
+    if (!W || Math.abs(w - W) > 40 || Math.abs(h - H) > 140) { W = w; H = h; build(); } else { W = w; H = h; }
+  }
+  function flake(c, f, light) {
+    c.globalAlpha = f.a;
+    if (f.r < 2.4) {
+      c.beginPath(); c.arc(f.x, f.y, f.r, 0, 6.2832); c.fillStyle = '#fff'; c.fill();
+      if (light) { c.strokeStyle = 'rgba(100,140,225,.5)'; c.lineWidth = .7; c.stroke(); }
+      return;
+    }
+    c.save(); c.translate(f.x, f.y); c.rotate(f.rot); c.strokeStyle = '#fff'; c.lineWidth = Math.max(1, f.r * .3); c.lineCap = 'round';
+    if (light) { c.shadowColor = 'rgba(80,120,215,.75)'; c.shadowBlur = 4; }
+    const r = f.r;
+    for (let k = 0; k < 6; k++) {
+      c.rotate(1.0472); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -r * 1.6);
+      c.moveTo(0, -r * .9); c.lineTo(-r * .5, -r * 1.35); c.moveTo(0, -r * .9); c.lineTo(r * .5, -r * 1.35); c.stroke();
+    }
+    c.restore();
+  }
+  function frame(t) {
+    const dt = Math.min(50, t - last || 16); last = t;
+    const light = document.documentElement.dataset.theme === 'light';
+    cb.clearRect(0, 0, W, H); cf.clearRect(0, 0, W, H);
+    if (!light) for (const s of S) { cb.globalAlpha = .25 + .55 * Math.abs(Math.sin(t * .001 * s.s + s.p)); cb.fillStyle = '#dce1ff'; cb.beginPath(); cb.arc(s.x, s.y, s.r, 0, 6.2832); cb.fill(); }
+    const wind = Math.sin(t / 7000) * .22;
+    for (const f of F) {
+      f.y += f.vy * dt / 16; f.ph += f.sw * dt / 1000; f.rot += f.vr * dt / 16;
+      f.x += (Math.cos(f.ph) * f.amp * .012 + wind) * dt / 16;
+      if (f.y > H + 12) { f.y = -12; f.x = rnd(0, W); }
+      if (f.x > W + 12) f.x = -12; else if (f.x < -12) f.x = W + 12;
+      flake(f.front ? cf : cb, f, light);
+    }
+    cb.globalAlpha = cf.globalAlpha = 1;
+    if (!still) requestAnimationFrame(frame);
+  }
+  size(); addEventListener('resize', size); requestAnimationFrame(frame);
+})();
+
+/* dòng trạng thái luân phiên */
+(function () {
+  const L = ['Đang nâng cấp hệ thống…', 'Đang đồng bộ kho key…', 'Đang trang hoàng cho Giáng sinh…', 'Sắp xong, bạn giữ trang này nhé'], m = $('#msg'); let i = 0;
+  setInterval(() => { m.classList.add('out'); setTimeout(() => { m.textContent = L[i = (i + 1) % L.length]; m.classList.remove('out'); }, 350); }, 3200);
+})();
+
+/* toast */
+let tt; function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
+
+/* khung chuyển khoản */
+const sheet = $('#sheet'), qr = $('#qr'), ld = $('#ld'); let cur = 0;
+function pick(i) {
+  cur = i; const p = C.pay[i];
+  document.querySelectorAll('.opt').forEach((b, j) => b.classList.toggle('on', j === i));
+  $('#amt').textContent = money(p.amount);
+  qr.classList.remove('ok'); ld.hidden = false; ld.textContent = 'Đang tải mã QR…'; qr.src = p.qr;
+}
+qr.onload = () => { qr.classList.add('ok'); ld.hidden = true; };
+qr.onerror = () => { ld.hidden = false; ld.textContent = 'Không tải được mã QR. Hãy nhắn Zalo hoặc Telegram để được gửi mã.'; };
+$('#opts').innerHTML = C.pay.map((p, i) => '<button type="button" class="opt" data-i="' + i + '"><span>' + p.name + '</span><b>' + money(p.amount) + '</b></button>').join('');
+$('#opts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) pick(+b.dataset.i); });
+$('#openPay').addEventListener('click', () => { sheet.hidden = false; pick(cur); });
+sheet.addEventListener('click', e => { if (e.target.closest('[data-close]')) sheet.hidden = true; });
+$('#cp').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(C.des); toast('Đã chép nội dung: ' + C.des); }
+  catch (e) { toast('Hãy nhập nội dung: ' + C.des); }
+});
+
+/* tự quay lại khi hết bảo trì */
+function poll() {
+  fetch('/api/status', { cache: 'no-store' }).then(r => r.json()).then(d => {
+    if (d && d.maintenance === false) { bypass = true; location.replace('/'); }
+  }).catch(() => {});
+}
+setInterval(poll, 10000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+
+/* khoá trang: không quay lại, không đóng nhầm, chặn phím tắt và công cụ nhà phát triển */
+(function () {
+  const stop = e => { e.preventDefault(); e.stopPropagation(); return false; };
+  addEventListener('keydown', e => {
+    const c = e.ctrlKey || e.metaKey, k = e.code;
+    if (k === 'F12' || (c && e.shiftKey && 'KeyI KeyJ KeyC KeyK'.includes(k)) || (c && 'KeyU KeyS'.includes(k)) || (e.metaKey && e.altKey && 'KeyI KeyJ KeyC KeyU'.includes(k))) stop(e);
+  }, true);
+  if (matchMedia('(pointer:fine)').matches) addEventListener('contextmenu', stop, true);
+  history.pushState(null, '', location.href);
+  addEventListener('popstate', () => history.pushState(null, '', location.href));
+  addEventListener('beforeunload', e => { if (!bypass) { e.preventDefault(); e.returnValue = ''; } });
+  const lock = $('#lock');
+  setInterval(() => { const t = performance.now(); debugger; lock.hidden = performance.now() - t < 120; }, 700);
+})();
+</script>
+</body>
+</html>
