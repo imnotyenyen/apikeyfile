@@ -1,19 +1,14 @@
 import html from "./young/index.html";
 import baotri from "./young/baotri.html";
 import config from "./config.json";
-
+import adminPage from "./young/admin.html";
+import { handleAdmin } from "./admin.js";
 /* ============================================================
    5 KEY CỐ ĐỊNH — muốn đổi key chỉ cần sửa danh sách này.
    id trên link = 2 ký tự đầu (viết hoa) sau "younj-file-".
    Các key phải có 2 ký tự đầu khác nhau.
    ============================================================ */
-const KEYS = [
-  "younj-file-4K6NSK9V6UY7ABIN1MZ1",
-  "younj-file-JH83JE6NUE6YU20AOWAL",
-  "younj-file-V2YKIHG1Y17M4ND82X0A",
-  "younj-file-MRDFME78X02NEAODY4QS",
-  "younj-file-GA4HS2J60C2C56X0DCSW",
-];
+const KEYS = config.keys;
 
 const PREFIX = "younj-file-";
 const TAG = "ian";          // chữ cố định trước phần ngẫu nhiên
@@ -65,14 +60,14 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const { pathname } = url;
-        const kind = pathname.startsWith("/api/") ? "api" : pathname.startsWith("/img/") || pathname.startsWith("/js/") ? "asset" : "page";
+        const kind = pathname.startsWith("/api/") || pathname.startsWith("/admin/api/") ? "api" : pathname.startsWith("/img/") || pathname.startsWith("/js/") ? "asset" : "page";
     if (!isBrowser(request, kind)) return new Response("Forbidden", { status: 403, headers: NO_STORE });
     if (kind === "asset") return env.ASSETS.fetch(request);
-
+    if (pathname === "/admin" || pathname.startsWith("/admin/")) return handleAdmin(request, env, url, { config, page: adminPage });
     // Chế độ bảo trì: đặt "maintenance": true trong config.json
     const maintenance = config.maintenance === true;
     const go = (to) => new Response(null, { status: 302, headers: { location: to, ...NO_STORE } });
-    if (pathname === "/api/status") return json({ maintenance });
+    if (pathname === "/api/status") return json({ maintenance, rev: config.rev || 0 })
     if (pathname === "/baotri.html") return go("/baotri");
     if (maintenance) {
       if (pathname === "/api/key") return json({ ok: false, maintenance: true }, 503);
