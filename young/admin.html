@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#071a2e">
+<title>Quản trị · YOUNJKey</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap">
+<script>(function(){var t;try{t=localStorage.getItem('bt-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t})()</script>
+<style>
+:root{--r1:#f0475c;--r2:#b3122b;--gold:#f7c85a;--gr:#22b36a;--bg1:#0f3558;--bg2:#08203a;--bg3:#040d1b;--tx:#eef4fb;--mu:#a2b9d3;--line:rgba(170,205,255,.2);
+--g1:rgba(18,46,78,.72);--g2:rgba(30,68,108,.5);--soft:rgba(255,255,255,.06);--sb:rgba(255,255,255,.14);--sh:rgba(0,0,0,.75);--f:'Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+[data-theme=light]{--bg1:#cfe7ff;--bg2:#e9f4ff;--bg3:#fafdff;--tx:#14283f;--mu:#4b6585;--line:rgba(40,90,150,.2);--g1:rgba(255,255,255,.86);--g2:rgba(238,247,255,.7);--soft:rgba(20,60,110,.05);--sb:rgba(20,60,110,.16);--sh:rgba(40,80,130,.38)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;scrollbar-width:none}::-webkit-scrollbar{display:none}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:var(--bg3)}
+body{font:600 15px/1.5 var(--f);color:var(--tx);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font-family:inherit;color:inherit}
+#sky{position:fixed;inset:0;z-index:0;background:radial-gradient(130% 90% at 50% 115%,var(--bg1),var(--bg2) 46%,var(--bg3) 80%)}
+.garland{position:absolute;z-index:1;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);width:min(100vw,560px);aspect-ratio:4.4/1;object-fit:cover;object-position:50% 47%;pointer-events:none}
+main{position:relative;z-index:2;width:100%;max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;gap:14px;padding:calc(env(safe-area-inset-top) + min(19vw,118px)) 16px max(28px,env(safe-area-inset-bottom))}
+.glass{position:relative;border-radius:26px;border:1px solid var(--line);background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:0 22px 50px -26px var(--sh),inset 0 1.5px 0 rgba(255,255,255,.2)}
+.card{padding:20px 18px}
+.top{display:flex;align-items:center;gap:10px}
+.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#4a6cf7,#b983ff);display:grid;place-items:center;transform:rotate(45deg) scale(.82);box-shadow:0 0 18px rgba(130,90,255,.45)}
+.logo::after{content:"";width:11px;height:11px;border-radius:3px;background:#fff}
+.bn{font-size:21px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(135deg,#4a6cf7,#b983ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tag{padding:3px 11px;border-radius:99px;font-size:12px;font-weight:800;color:var(--gold);background:rgba(247,200,90,.12);border:1px solid rgba(247,200,90,.5)}
+[data-theme=light] .tag{color:#a8690a}
+.sp{flex:1}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--soft);display:grid;place-items:center;cursor:pointer}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib .sun{display:none}[data-theme=light] .ib .sun{display:block}[data-theme=light] .ib .moon{display:none}
+h1{margin:0 0 4px;font-size:24px;font-weight:800;letter-spacing:-.4px}h2{margin:0;font-size:18px;font-weight:800}
+.mu{color:var(--mu);font-size:14px;margin:0}
+.lbl{display:block;margin:14px 0 6px;font-size:12.5px;font-weight:800;color:var(--mu)}
+input{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--sb);background:var(--soft);font-size:16px;font-weight:700;outline:none;transition:border-color .2s}
+input:focus{border-color:var(--gold)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 20px;margin-top:16px;border-radius:16px;border:1px solid rgba(255,255,255,.35);cursor:pointer;font:800 16px/1 var(--f);color:#fff;background:linear-gradient(135deg,var(--r1),var(--r2));box-shadow:0 12px 26px -14px rgba(224,40,70,.85),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .25s,opacity .25s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.green{background:linear-gradient(135deg,#22b36a,#13794a);box-shadow:0 12px 26px -14px rgba(19,121,74,.85),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.ghost{background:var(--soft);color:var(--tx);border-color:var(--sb);box-shadow:none}
+.err{margin:12px 0 0;padding:10px 12px;border-radius:12px;font-size:13.5px;color:#ff8d9a;background:rgba(240,71,92,.12);border:1px solid rgba(240,71,92,.4)}
+[data-theme=light] .err{color:#b3122b}
+.row{display:flex;align-items:center;gap:12px}
+.pill{padding:4px 12px;border-radius:99px;font-size:12.5px;font-weight:800;border:1px solid}
+.pill.off{color:#46d391;border-color:rgba(34,179,106,.5);background:rgba(34,179,106,.12)}
+.pill.on{color:#ff8d9a;border-color:rgba(240,71,92,.5);background:rgba(240,71,92,.14)}
+[data-theme=light] .pill.off{color:#13794a}[data-theme=light] .pill.on{color:#b3122b}
+.keys{display:flex;flex-direction:column;gap:10px;margin:14px 0 0}
+.kr{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px}.kr .mid{font:700 12.5px ui-monospace,'SF Mono',Menlo,monospace;color:var(--mu);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kr input{grid-column:1/-1}
+.kid{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,#22b36a,#13794a)}
+.kid.bad{background:linear-gradient(135deg,var(--r1),var(--r2))}
+.kr input{font-family:ui-monospace,'SF Mono',Menlo,monospace;padding:11px 12px;letter-spacing:-.03em}.kr+.kr{padding-top:4px}
+.del{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--sb);background:var(--soft);font-size:20px;line-height:1;cursor:pointer}
+.job{padding:16px 18px}
+.st{display:flex;align-items:center;gap:12px;padding:6px 0;font-size:14.5px}
+.st i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;border:2px solid var(--sb);color:var(--mu)}
+.st.act i{border-color:var(--gold);border-top-color:transparent;animation:spin .8s linear infinite}
+.st.done i{background:var(--gr);border-color:var(--gr);color:#fff}.st.bad i{background:var(--r1);border-color:var(--r1);color:#fff}
+.st.act,.st.done{color:var(--tx)}.st:not(.act):not(.done):not(.bad){color:var(--mu)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.res{margin:10px 0 0;padding:11px 13px;border-radius:14px;font-size:14px;font-weight:700}
+.res.ok{background:rgba(34,179,106,.14);border:1px solid rgba(34,179,106,.5)}
+.res.warn{background:rgba(240,71,92,.12);border:1px solid rgba(240,71,92,.45)}
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(3,8,20,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal .glass{width:min(100%,380px);padding:22px 20px;background:linear-gradient(160deg,var(--bg2),var(--bg3))}
+[data-theme=light] .modal .glass{background:linear-gradient(160deg,#fff,#eaf4ff)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:80;transform:translate(-50%,30px);opacity:0;pointer-events:none;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:99px;font-size:14px;font-weight:800;background:var(--bg2);border:1px solid var(--gr);transition:.35s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<img class="garland" src="/img/Merry_Christmas_Sticker.gif" alt="" aria-hidden="true">
+<main>
+  <header class="top"><div class="logo"></div><span class="bn">YOUNJKey</span><span class="tag">Quản trị</span><span class="sp"></span>
+    <button class="ib" id="th" type="button" aria-label="Đổi giao diện"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="ib" id="out" type="button" aria-label="Đăng xuất" hidden><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+  </header>
+
+  <section id="login" class="glass card" hidden>
+    <h1>Đăng nhập</h1><p class="mu">Chỉ dành cho quản trị viên.</p>
+    <label class="lbl" for="u">Tài khoản</label><input id="u" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <label class="lbl" for="p">Mật khẩu</label><input id="p" type="password" autocomplete="current-password">
+    <p class="err" id="lerr" hidden></p>
+    <button class="btn" id="lgo" type="button">Đăng nhập</button>
+  </section>
+
+  <section id="dash" hidden style="display:contents">
+    <div id="job" class="glass job" hidden>
+      <div class="st" id="s1"><i>1</i><span>Lưu thay đổi lên GitHub</span></div>
+      <div class="st" id="s2"><i>2</i><span>Cloudflare build và deploy <b id="jt"></b></span></div>
+      <div class="st" id="s3"><i>3</i><span>Áp dụng xong</span></div>
+      <div class="res" id="jres" hidden></div>
+    </div>
+    <div class="glass card">
+      <div class="row"><h2>Chế độ bảo trì</h2><span class="sp"></span><span class="pill off" id="mp">Đang tắt</span></div>
+      <p class="mu" style="margin-top:6px" id="md">Khi bật, mọi link nhận key sẽ chuyển sang trang bảo trì.</p>
+      <button class="btn" id="mb" type="button">Bật bảo trì</button>
+    </div>
+    <div class="glass card">
+      <div class="row"><h2>Danh sách key</h2><span class="sp"></span><span class="mu" id="kc"></span></div>
+      <p class="mu" style="margin-top:6px">Ô vuông bên trái là id trên link (2 ký tự đầu), mỗi key phải có id riêng.</p>
+      <div class="keys" id="keys"></div>
+      <div class="two"><button class="btn ghost" id="kadd" type="button">Thêm key</button><button class="btn green" id="ksave" type="button">Lưu key</button></div>
+      <p class="err" id="kerr" hidden></p>
+    </div>
+    <p class="mu" id="info" style="text-align:center"></p>
+  </section>
+</main>
+<div class="modal" id="modal" hidden><div class="glass"><h2 id="mt"></h2><p class="mu" id="mx" style="margin-top:8px"></p>
+  <div class="two"><button class="btn ghost" id="mno" type="button">Huỷ</button><button class="btn" id="myes" type="button">Xác nhận</button></div></div></div>
+<div id="toast" role="status"></div>
+<script>
+const $ = s => document.querySelector(s);
+let cur = null, busy = false, rows = [];
+async function api(p, body) {
+  try {
+    const r = await fetch('/admin/api/' + p, { method: body === undefined ? 'GET' : 'POST', credentials: 'same-origin', cache: 'no-store',
+      headers: { 'content-type': 'application/json', 'x-admin': '1' }, body: body === undefined ? undefined : JSON.stringify(body) });
+    let d = {}; try { d = await r.json(); } catch (e) {}
+    return Object.assign({ status: r.status }, d);
+  } catch (e) { return { status: 0, ok: false, error: 'net' }; }
+}
+const ERR = { bad_login: 'Sai tài khoản hoặc mật khẩu.', too_many: 'Nhập sai quá nhiều lần, thử lại sau 10 phút.', not_configured: 'Chưa cài ADMIN_USER và ADMIN_PASS trong Secrets.',
+  no_github: 'Chưa cài GH_TOKEN và GH_REPO trong Secrets.', net: 'Mất kết nối, thử lại nhé.', csrf: 'Yêu cầu bị từ chối, hãy tải lại trang.' };
+function errText(r) {
+  if (r.detail) return r.detail;
+  if (ERR[r.error]) return ERR[r.error];
+  if (/^gh_(read|write)_(401|403)/.test(r.error || '')) return 'Token GitHub không đủ quyền ghi vào repo (cần Contents: Read and write).';
+  if (/^gh_(read|write)_404/.test(r.error || '')) return 'Không tìm thấy repo hoặc config.json, kiểm tra GH_REPO và nhánh.';
+  if (/^gh_write_409|422/.test(r.error || '')) return 'File vừa bị đổi ở nơi khác, hãy tải lại trang rồi thử lại.';
+  return 'Có lỗi (' + (r.error || r.status) + '), thử lại nhé.';
+}
+let tt; function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
+function show(v) { $('#login').hidden = v !== 'login'; $('#dash').hidden = v !== 'dash'; $('#out').hidden = v !== 'dash'; }
+
+/* đăng nhập */
+async function login() {
+  const b = $('#lgo'); b.disabled = true; $('#lerr').hidden = true;
+  const r = await api('login', { user: $('#u').value, pass: $('#p').value });
+  b.disabled = false;
+  if (!r.ok) { $('#lerr').textContent = errText(r); $('#lerr').hidden = false; return; }
+  $('#p').value = ''; load();
+}
+$('#lgo').onclick = login;
+$('#p').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+$('#out').onclick = async () => { await api('logout', {}); show('login'); };
+$('#th').onclick = () => { const n = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = n; try { localStorage.setItem('bt-theme', n); } catch (e) {} };
+
+/* hiển thị */
+function paint() {
+  const on = cur.maintenance;
+  $('#mp').textContent = on ? 'Đang bật' : 'Đang tắt'; $('#mp').className = 'pill ' + (on ? 'on' : 'off');
+  $('#mb').textContent = on ? 'Tắt bảo trì' : 'Bật bảo trì';
+  $('#mb').className = 'btn' + (on ? ' green' : '');
+  $('#md').textContent = on ? 'Trang nhận key đang chuyển sang trang bảo trì.' : 'Khi bật, mọi link nhận key sẽ chuyển sang trang bảo trì.';
+  setRows(cur.keys);
+  $('#info').textContent = cur.rev ? 'Bản đang chạy: ' + new Date(cur.rev).toLocaleString('vi-VN') : 'Bản đang chạy: chưa chỉnh từ trang admin';
+}
+function setRows(list) { rows = list.slice(); drawRows(); }
+function drawRows() {
+  const box = $('#keys'); box.textContent = '';
+  const ids = rows.map(k => (/^younj-file-([A-Za-z0-9]{2})/.exec(k.trim()) || [])[1]);
+  rows.forEach((k, i) => {
+    const r = document.createElement('div'); r.className = 'kr';
+    const id = document.createElement('div'); id.className = 'kid'; id.textContent = ids[i] ? ids[i].toUpperCase() : '??';
+    if (!ids[i] || ids.filter(x => x && x.toUpperCase() === ids[i].toUpperCase()).length > 1) id.classList.add('bad');
+    const inp = document.createElement('input'); inp.value = k; inp.spellcheck = false; inp.autocapitalize = 'none'; inp.placeholder = 'younj-file-XXXXXXXX';
+    inp.onchange = drawRows;
+    const del = document.createElement('button'); del.className = 'del'; del.type = 'button'; del.textContent = '×'; del.setAttribute('aria-label', 'Xoá key');
+    del.onclick = () => { rows.splice(i, 1); drawRows(); };
+    const mid = document.createElement('span'); mid.className = 'mid'; mid.textContent = ids[i] ? '/id=' + ids[i].toUpperCase() + '-ian…' : 'chưa đủ 2 ký tự id';
+    inp.oninput = () => { rows[i] = inp.value; const m = /^younj-file-([A-Za-z0-9]{2})/.exec(inp.value.trim()); id.textContent = m ? m[1].toUpperCase() : '??'; mid.textContent = m ? '/id=' + m[1].toUpperCase() + '-ian…' : 'chưa đủ 2 ký tự id'; };
+    r.append(id, mid, del, inp); box.appendChild(r);
+  });
+  $('#kc').textContent = rows.length + ' key';
+}
+$('#kadd').onclick = () => { rows.push('younj-file-'); drawRows(); const l = $('#keys').lastChild; if (l) l.querySelector('input').focus(); };
+
+/* tiến trình lưu → build → xong */
+function setJob(step, state) {
+  $('#job').hidden = false;
+  ['s1', 's2', 's3'].forEach((id, i) => { const e = $('#' + id); e.className = 'st' + (i < step ? ' done' : i === step ? ' ' + (state || 'act') : ''); e.firstChild.textContent = i < step ? '✓' : (state === 'bad' && i === step ? '!' : i + 1); });
+  if (step < 3) $('#jres').hidden = true;
+}
+function res(ok, text) { const r = $('#jres'); r.hidden = false; r.className = 'res ' + (ok ? 'ok' : 'warn'); r.textContent = text; }
+function lock(on) { busy = on; ['mb', 'ksave', 'kadd'].forEach(id => $('#' + id).disabled = on); }
+function track(rev) {
+  const t0 = Date.now(); setJob(1);
+  return new Promise(done => {
+    const tk = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('#jt').textContent = '(' + s + ' giây)'; }, 1000);
+    (async function poll() {
+      try { const d = await (await fetch('/api/status', { cache: 'no-store' })).json(); if (d.rev === rev) { clearInterval(tk); $('#jt').textContent = ''; return done(true); } } catch (e) {}
+      if (Date.now() - t0 > 240000) { clearInterval(tk); return done(false); }
+      setTimeout(poll, 3000);
+    })();
+  });
+}
+async function refresh() { const r = await api('state'); if (r.ok) { cur = r.deployed; paint(); } }
+async function afterRev(rev, okMsg) {
+  const ok = await track(rev);
+  if (ok) { await refresh(); setJob(3); res(true, okMsg); toast(okMsg); }
+  else { setJob(1, 'bad'); res(false, 'Sau 4 phút chưa thấy deploy xong. Vào Cloudflare → Workers & Pages → apikeyfile → Deployments để xem build có lỗi không.'); }
+}
+async function apply(patch, okMsg) {
+  if (busy) return; lock(true); setJob(0); $('#kerr').hidden = true;
+  const r = await api('save', patch);
+  if (!r.ok) { setJob(0, 'bad'); res(false, errText(r)); lock(false); return; }
+  await afterRev(r.rev, okMsg); lock(false);
+}
+
+/* bật / tắt bảo trì (có hỏi xác nhận) */
+function ask(title, text, yes) {
+  $('#mt').textContent = title; $('#mx').textContent = text; $('#modal').hidden = false;
+  $('#mno').onclick = () => $('#modal').hidden = true;
+  $('#myes').onclick = () => { $('#modal').hidden = true; yes(); };
+}
+$('#mb').onclick = () => {
+  const next = !cur.maintenance;
+  ask(next ? 'Bật chế độ bảo trì?' : 'Tắt chế độ bảo trì?', next ? 'Mọi link nhận key sẽ chuyển sang trang bảo trì cho tới khi bạn tắt.' : 'Trang nhận key sẽ hoạt động lại bình thường.',
+    () => apply({ maintenance: next }, next ? 'Đã bật chế độ bảo trì thành công' : 'Đã tắt chế độ bảo trì thành công'));
+};
+$('#ksave').onclick = () => {
+  const list = rows.map(k => k.trim()).filter(k => k && k !== 'younj-file-');
+  if (!list.length) { $('#kerr').textContent = 'Cần ít nhất 1 key.'; $('#kerr').hidden = false; return; }
+  ask('Lưu danh sách key?', 'Link nhận key sẽ dùng danh sách mới sau khi deploy xong (khoảng 1 phút).', () => apply({ keys: list }, 'Đã cập nhật danh sách key thành công'));
+};
+
+async function load() {
+  const r = await api('state');
+  if (r.status === 401 || r.status === 0) { show('login'); return; }
+  if (!r.ok) { toast(errText(r)); show('login'); return; }
+  cur = r.deployed; show('dash'); paint();
+  if (!r.github) { setJob(0, 'bad'); res(false, ERR.no_github); }
+  else if (r.repo && r.repo.rev !== cur.rev) { lock(true); await afterRev(r.repo.rev, 'Thay đổi đang chờ đã được áp dụng'); lock(false); } // có thay đổi chưa deploy xong
+}
+load();
+</script>
+</body>
+</html>
